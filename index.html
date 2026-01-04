@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>العد التنازلي للسفر</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, sans-serif;
+            background: #000;
+            color: #fff;
+        }
+
+        #agree {
+            font-size: 60px;
+            cursor: pointer;
+        }
+
+        #timer {
+            display: none;
+            font-size: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="agree">موافق</div>
+<div id="timer"></div>
+
+<script>
+    const agree = document.getElementById("agree");
+    const timer = document.getElementById("timer");
+
+    agree.onclick = function () {
+        agree.style.display = "none";
+        timer.style.display = "block";
+
+        // 24 ساعة بالثواني
+        let timeLeft = 24 * 60 * 60;
+
+        const countdown = setInterval(() => {
+            let hours = Math.floor(timeLeft / 3600);
+            let minutes = Math.floor((timeLeft % 3600) / 60);
+            let seconds = timeLeft % 60;
+
+            timer.textContent =
+                `${hours.toString().padStart(2, '0')}:` +
+                `${minutes.toString().padStart(2, '0')}:` +
+                `${seconds.toString().padStart(2, '0')}`;
+
+            if (timeLeft <= 0) {
+                clearInterval(countdown);
+                timer.textContent = "حان وقت السفر ✈️";
+            }
+
+            timeLeft--;
+        }, 1000);
+    };
+</script>
+
+</body>
+</html>
